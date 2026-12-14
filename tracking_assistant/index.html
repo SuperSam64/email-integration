@@ -4,6 +4,11 @@
     <title>[Tab 2] Tracking Assistant</title>
   </head>
   <body>
-    <div id="clickpoint" onclick="var params = new URLSearchParams(window.location.search); var theme = params.get('theme');document.querySelector('#clickpoint').textContent = theme;">Click me</div>
+    <div>Placeholder text</div>
+    <script>
+      var params = new URLSearchParams(window.location.search);
+      var theme = params.get('theme');
+      document.body.style.backgroundColor = (theme == 'dark' ? 'rgba(41, 47, 76, 1)' : 'white');
+    </script>
   </body>
 </html>
