@@ -2,10 +2,27 @@
 <html>
   <head>
     <title>[Tab 2] Tracking Assistant</title>
+    <style>
+      .placeholder-message{
+        width: 100vh;
+        height: 100vh;
+        display: grid;
+        align-items: center;
+        justify-content: center;
+      }
+      .placeholder-message div{
+        font-size: 18px;
+        width:240px;
+      }
+      span.tabname{
+        font-weight: bold;
+      }
+    </style>
   </head>
   <body>
-    <div id="return-to-tab">Return to the previous tab ([Tab 1] Tracking Assistant), and follow the instructions provided.</div>
-    <div style="display: none" id="awaiting-data">To start, click one of the tracking links on the list page (([Tab 1] Tracking Assistant)).</div>
+    <div class="placeholder-message">
+      <div>Awaiting data, click a tracking link in <span class="tabname">[Tab 1] Tracking Assistant</span> to continue...</div>
+    </div>
     <script>
       var params = new URLSearchParams(window.location.search);
       var theme = params.get('theme');
