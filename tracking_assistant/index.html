@@ -3,6 +3,17 @@
   <head>
     <title>[Tab 2] Tracking Assistant</title>
     <style>
+      body, html{
+        height: 100%;
+      }
+      body{
+        --main-background-color: white;
+        --main-text-color: rgba(51, 51, 51, 1);
+      }
+      body.dark{
+        --main-background-color: rgba(41, 47, 76, 1);
+        --main-text-color: white;
+      }
       .placeholder-message{
         width: 100%;
         height: 100%;
@@ -29,8 +40,7 @@
     <script>
       var params = new URLSearchParams(window.location.search);
       var theme = params.get('theme');
-      document.body.style.backgroundColor = (theme == 'dark' ? 'rgba(41, 47, 76, 1)' : 'white');
-      document.body.style.color = (theme == 'dark' ? 'white' : 'rgba(51, 51, 51, 1)');
+      if(theme == 'dark') document.body.classList.add('dark');
     </script>
   </body>
 </html>
