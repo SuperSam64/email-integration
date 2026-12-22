@@ -76,8 +76,9 @@
 				var params = new URLSearchParams(window.location.search);
 				var user = params.get('user')
 				var orderNumber = document.querySelector('#order-number').value;
-				var reason = (reasons = document.querySelector('#reasons')).querySelectorAll('option')[reasons.selectedIndex];
-				var body = encodeURIComponent(`${user} has requested to cancel sales order ${orderNumber} with a reason code of ${reason.value} (${reason.text})`);
+				var reasons = document.querySelector('#reasons');
+				var selectedReason = reasons.querySelectorAll('option')[reasons.selectedIndex];
+				var body = encodeURIComponent(`${user} has requested to cancel sales order ${orderNumber} with a reason code of ${selectedReason.value} (${selectedReason.text})`);
 				var recipients = params.get('to');
 				var subject = encodeURIComponent(`Cancel Sales Order - ${orderNumber}`);
 				return `https://outlook.office.com/mail/deeplink/compose?to=${recipients}&body=${body}&subject=${subject}`;
