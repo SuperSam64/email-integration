@@ -29,32 +29,33 @@
 		<label for="order-number">Order number</label><br>
 		<input id="order-number" name="order-number"></input><br>
 		<label for="reasons">Cancellation reason</label><br>
-		<input id="display-box" type="text"></input>
+		<div id="display-box" type="text"></div>
 		<select id="reasons" name="reasons">
-			<option value="CANCEL-06">Took Too Long To Ship - Vendor Delay</option>
-			<option value="CANCEL-18">Item OOS - Drop Ship/Special Order</option>
-			<option value="CANCEL-01">Item OOS - Standard Stock Backorder</option>
-			<option value="CANCEL-02">Took Too Long To Ship - Standary Stock</option>
-			<option value="CANCEL-12">HFC - Not Aware of Subscription</option>
-			<option value="CANCEL-11">HFC - No Longer Needs</option>
-			<option value="CANCEL-04">Customer Ordered Wrong Item</option>
-			<option value="CANCEL-03">Customer Changed Mind</option>
-			<option value="CANCEL-19">Too Many On Hand Already - No Longer Needed</option>
-			<option value="CANCEL-08">Found Product Cheaper</option>
-			<option value="CANCEL-09">Found Product Locally</option>
-			<option value="CANCEL-14">Item Discontinued</option>
-			<option value="CANCEL-10">System/Fridge Broken</option>
-			<option value="CANCEL-13">Invalid Address</option>
-			<option value="CANCEL-00">No Reason Provided</option>
-			<option value="CANCEL-07">Customer Service Error</option>
-			<option value="CANCEL-05">Web Error</option>
-			<option value="CANCEL-17">New Order Placed</option>
-			<option value="CANCEL-16">Fraud Risk</option>
-			<option value="CANCEL -21">Sales Prohibited in State for Item</option>
-			<option value="CANCEL-20">No International Shipping</option>
-			<option value="CANCEL-15">Purchasing UOM Issue</option>
+			<option value="CANCEL-06">[] Took Too Long To Ship - Vendor Delay</option>
+			<option value="CANCEL-18">[] Item OOS - Drop Ship/Special Order</option>
+			<option value="CANCEL-01">[] Item OOS - Standard Stock Backorder</option>
+			<option value="CANCEL-02">[] Took Too Long To Ship - Standary Stock</option>
+			<option value="CANCEL-12">[] HFC - Not Aware of Subscription</option>
+			<option value="CANCEL-11">[] HFC - No Longer Needs</option>
+			<option value="CANCEL-04">[] Customer Ordered Wrong Item</option>
+			<option value="CANCEL-03">[] Customer Changed Mind</option>
+			<option value="CANCEL-19">[] Too Many On Hand Already - No Longer Needed</option>
+			<option value="CANCEL-08">[] Found Product Cheaper</option>
+			<option value="CANCEL-09">[] Found Product Locally</option>
+			<option value="CANCEL-14">[] Item Discontinued</option>
+			<option value="CANCEL-10">[] System/Fridge Broken</option>
+			<option value="CANCEL-13">[] Invalid Address</option>
+			<option value="CANCEL-00">[] No Reason Provided</option>
+			<option value="CANCEL-07">[] Customer Service Error</option>
+			<option value="CANCEL-05">[] Web Error</option>
+			<option value="CANCEL-17">[] New Order Placed</option>
+			<option value="CANCEL-16">[] Fraud Risk</option>
+			<option value="CANCEL -21">[] Sales Prohibited in State for Item</option>
+			<option value="CANCEL-20">[] No International Shipping</option>
+			<option value="CANCEL-15">[] Purchasing UOM Issue</option>
 		</select>
 		<br>
+		<div id="description"></div>
 		<div id="submit-button">Submit</div>
 		<script>
 			document.querySelector('#submit-button').addEventListener('click', () => {
@@ -64,10 +65,12 @@
 				else{
 					showError(1, 2); /* 1 for no order number, 2 for no reason. 1 and 2 for both. */
 				}
-			});
-			
+			});			
 			document.querySelector('#reasons').addEventListener('change', () => {
-				console.log((reasons = document.querySelector('#reasons').querySelectorAll('option')[reasons.selectedIndex]).text);
+				var value = (reasons = document.querySelector('#reasons').querySelectorAll('option')[reasons.selectedIndex]).value);
+				var text = reasons.text;
+				document.querySelector('#display-box').value = value;
+				document.querySelector('#description').textContent = text;
 			});
 			function createCancellationDraft(){
 				var params = new URLSearchParams(window.location.search);
