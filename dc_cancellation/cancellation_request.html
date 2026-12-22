@@ -2,20 +2,7 @@
 <html>
 	<head></head>
 	<body>
-		<style>
-			select{
-				appearance: none;
-				padding: 8px 12px 8px 12px;
-				border: 1px solid #555;
-				border-radius: 6px;
-				background-color: #222;
-				color: #fff;
-				cursor: pointer;
-				width: 46ch;
-			}
-			select{
-				appearance: base-select;
-			}
+		<style>			
 			::picker(select){
 				appearance: base-select;
 				border-radius: 6px;
@@ -23,6 +10,22 @@
 				min-width: anchor-size(width);
 				box-sizing: border-box;
 				margin: 0;
+			}
+			#display-box{
+				width: 12ch;
+				padding: 6px;				
+			}
+			#reasons{
+				appearance: base-select;
+				padding: 8px 12px 8px 12px;
+				border: 1px solid #555;
+				border-radius: 6px;
+				background-color: #222;
+				color: #fff;
+				cursor: pointer;
+				width: 14ch;
+				white-space: nowrap;
+				overflow: hidden;
 			}
 		</style>
 		<div>
@@ -92,3 +95,9 @@
 		</script>
 	</body>
 </html>
+
+<!--
+
+
+		
+-->
