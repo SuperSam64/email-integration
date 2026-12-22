@@ -67,10 +67,10 @@
 				}
 			});			
 			document.querySelector('#reasons').addEventListener('change', () => {
-				var value = (reasons = document.querySelector('#reasons').querySelectorAll('option')[reasons.selectedIndex]).value;
-				var text = reasons.text;
-				document.querySelector('#display-box').value = value;
-				document.querySelector('#description').textContent = text;
+				var reasons = document.querySelector('#reasons');
+				var selectedReason = reasons.querySelectorAll('option')[reasons.selectedIndex];
+				document.querySelector('#display-box').value = selectedReason.value;
+				document.querySelector('#description').textContent = selectedReason.text;
 			});
 			function createCancellationDraft(){
 				var params = new URLSearchParams(window.location.search);
