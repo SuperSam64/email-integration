@@ -13,7 +13,13 @@
 			}
 			#display-box{
 				width: 12ch;
-				padding: 6px;				
+				padding: 8px 12px 8px 12px;
+				position: absolute;
+				top: 0px;
+				left: 0px;
+				color: white;
+				user-select: none;
+				pointer-events: none;
 			}
 			#reasons{
 				appearance: base-select;
@@ -21,9 +27,9 @@
 				border: 1px solid #555;
 				border-radius: 6px;
 				background-color: #222;
-				color: #fff;
+				color: transparent;
 				cursor: pointer;
-				width: 14ch;
+				width: 12ch;
 				white-space: nowrap;
 				overflow: hidden;
 			}
@@ -58,7 +64,7 @@
 				<option value="CANCEL-20">No International Shipping</option>
 				<option value="CANCEL-15">Purchasing UOM Issue</option>
 			</select>
-			<div style="position: absolute; top: 0px; left: 0px; color: blue;" id="display-box" type="text"></div>
+			<div style="" id="display-box" type="text"></div>
 		</div>
 		<br>
 		<div id="description"></div>
