@@ -11,12 +11,15 @@
 				box-sizing: border-box;
 				margin: 0;
 			}
-			#display-box{
-				width: 12ch;
-				padding: 8px 12px 8px 12px;
+			.box-wrapper{
 				position: absolute;
 				top: 0px;
 				left: 0px;
+			}
+			#display-box{
+				width: 12ch;
+				padding: 8px 12px 8px 12px;
+				
 				color: white;
 				user-select: none;
 				pointer-events: none;
@@ -32,6 +35,9 @@
 				width: 12ch;
 				white-space: nowrap;
 				overflow: hidden;
+				position: absolute;
+				top: 0px;
+				left: 0px;
 			}
 		</style>
 		<div>
@@ -40,7 +46,7 @@
 		<label for="reasons">Cancellation reason</label><br>
 		<div style="position: relative">
 			
-			<select style="position: absolute; top: 0px; left: 0px;" id="reasons" name="reasons">
+			<select id="reasons" name="reasons">
 				<option value="CANCEL-06">Took Too Long To Ship - Vendor Delay</option>
 				<option value="CANCEL-18">Item OOS - Drop Ship/Special Order</option>
 				<option value="CANCEL-01">Item OOS - Standard Stock Backorder</option>
@@ -64,10 +70,12 @@
 				<option value="CANCEL-20">No International Shipping</option>
 				<option value="CANCEL-15">Purchasing UOM Issue</option>
 			</select>
-			<div style="" id="display-box" type="text"></div>
+			<div class="box-wrapper">
+				<div id="display-box" type="text"></div>
+				<div id="description"></div>
+			</div>
 		</div>
 		<br>
-		<div id="description"></div>
 		<div id="submit-button">Submit</div>
 		<script>
 			document.querySelector('#submit-button').addEventListener('click', () => {
